@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: "Trebuchet MS", "Segoe UI", "Nunito", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+}
+
+/* Frutiger Aero subtle scanline & glass sheen animations */
+.aero-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.aero-sheen {
+  position: relative;
+}
+.aero-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1px auto 1px;
+  height: 4px;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02));
+  pointer-events: none;
+}
+
+@keyframes eq-bar {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+.animate-eq-1 { animation: eq-bar 0.55s ease-in-out infinite; transform-origin: bottom; }
+.animate-eq-2 { animation: eq-bar 0.42s ease-in-out 0.14s infinite; transform-origin: bottom; }
+.animate-eq-3 { animation: eq-bar 0.63s ease-in-out 0.25s infinite; transform-origin: bottom; }
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  70% { transform: scale(1.12); opacity: 0.2; }
+  100% { transform: scale(1.18); opacity: 0; }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}

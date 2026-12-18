@@ -1,0 +1,7 @@
+{
+  "name": "Choicer Voicer+",
+  "description": "Voice acting & dubbing studio with Frutiger Aero Cover-Arc pack scroller, universal pre-roll auto-trimmer, 8 offline voice FX presets, 4-beat latency calibration, and 5-pillar vocal scoring.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
