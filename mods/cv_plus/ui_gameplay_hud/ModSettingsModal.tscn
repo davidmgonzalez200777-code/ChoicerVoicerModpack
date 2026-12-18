@@ -1,0 +1,842 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://mods/cv_plus/ui_gameplay_hud/ModSettingsModal.gd" id="1"]
+[ext_resource type="Script" path="res://mods/cv_plus/ui_gameplay_hud/MicHealthMeter.gd" id="2"]
+
+[node name="ModSettingsModal" type="CanvasLayer"]
+layer = 128
+script = ExtResource("1")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.008, 0.031, 0.071, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ModalPanel" type="PanelContainer" parent="CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(756, 492)
+mouse_filter = 0
+
+[node name="MainVBox" type="VBoxContainer" parent="CenterContainer/ModalPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="CenterContainer/ModalPanel/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "Choicer Voicer+ Settings"
+size_flags_horizontal = 3
+
+[node name="EnableMod" type="CheckBox" parent="CenterContainer/ModalPanel/MainVBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Enable CV+"
+
+[node name="CloseTopButton" type="Button" parent="CenterContainer/ModalPanel/MainVBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(32, 30)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "✕"
+
+[node name="Tabs" type="HBoxContainer" parent="CenterContainer/ModalPanel/MainVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StudioTab" type="Button" parent="CenterContainer/ModalPanel/MainVBox/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Timing & Audio"
+
+[node name="AppearanceTab" type="Button" parent="CenterContainer/ModalPanel/MainVBox/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "HUD & Themes"
+
+[node name="CalibrationTab" type="Button" parent="CenterContainer/ModalPanel/MainVBox/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Pack Menu & Diagnostics"
+
+[node name="Pages" type="VBoxContainer" parent="CenterContainer/ModalPanel/MainVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Studio" type="HBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="TimingCard" type="PanelContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimingColumn" type="VBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="TimingTitle" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Recording timing"
+
+[node name="EnablePreRoll" type="CheckBox" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Enable pre-roll and auto-trim"
+
+[node name="PreRollControls" type="VBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PreRollRow" type="HBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn/PreRollControls"]
+layout_mode = 2
+
+[node name="PreRollLabel" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn/PreRollControls/PreRollRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Pre-roll countdown"
+size_flags_horizontal = 3
+
+[node name="PreRollVal" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn/PreRollControls/PreRollRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "1.5"
+
+[node name="PreRollSlider" type="HSlider" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn/PreRollControls"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 22)
+mouse_default_cursor_shape = 2
+min_value = 0
+max_value = 3
+step = 0.25
+value = 1.5
+
+[node name="PostRollControls" type="VBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PostRollRow" type="HBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn/PostRollControls"]
+layout_mode = 2
+
+[node name="PostRollLabel" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn/PostRollControls/PostRollRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Post-roll buffer"
+size_flags_horizontal = 3
+
+[node name="PostRollVal" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn/PostRollControls/PostRollRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0.25"
+
+[node name="PostRollSlider" type="HSlider" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn/PostRollControls"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 22)
+mouse_default_cursor_shape = 2
+min_value = 0
+max_value = 0.75
+step = 0.05
+value = 0.25
+
+[node name="MicLatencyLabel" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Mic Latency Offset"
+
+[node name="LatencyRowStudio" type="HBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn"]
+layout_mode = 2
+
+[node name="LatencyValStudio" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn/LatencyRowStudio"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "+0 ms"
+
+[node name="LatencySliderStudio" type="HSlider" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 22)
+mouse_default_cursor_shape = 2
+min_value = -250
+max_value = 250
+step = 1
+value = 0
+
+[node name="CalBtnStudio" type="Button" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 30)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 12
+text = "Calibrate Mic (4 Beats)"
+
+[node name="MicDeviceStudioLabel" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Microphone Input Device"
+
+[node name="InputDeviceStudio" type="OptionButton" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 30)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 11
+
+[node name="RefreshDevicesStudio" type="Button" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 26)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 11
+text = "Refresh Devices"
+
+[node name="MicTestStudioRow" type="HBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TestMicMeterStudio" type="Control" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn/MicTestStudioRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+custom_minimum_size = Vector2(110, 16)
+script = ExtResource("2")
+
+[node name="TestMicDbStudio" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn/MicTestStudioRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(62, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "SILENT"
+horizontal_alignment = 2
+
+[node name="Spacer" type="Control" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ClampDubTail" type="CheckBox" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Trim dub takes to the clip length"
+
+[node name="Metronome" type="CheckBox" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Play metronome beeps"
+
+[node name="BeepHint" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/TimingCard/TimingColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Use headphones to keep cues out of your take."
+autowrap_mode = 3
+
+[node name="VoiceCard" type="PanelContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VoiceColumn" type="VBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="VoiceTitle" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Voice and rehearsal"
+
+[node name="VoiceFxLabel" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Voice FX"
+
+[node name="VoiceFx" type="OptionButton" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 34)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="AutoLevel" type="CheckBox" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Auto-level my voice"
+
+[node name="SafetyLimiter" type="CheckBox" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Voice safety limiter (never clip)"
+
+[node name="SafetyCeilingRow" type="HBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn"]
+layout_mode = 2
+
+[node name="SafetyCeilingLabel" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn/SafetyCeilingRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Max voice level"
+size_flags_horizontal = 3
+
+[node name="SafetyCeilingVal" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn/SafetyCeilingRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "-2.0 dB"
+
+[node name="SafetyCeiling" type="HSlider" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 22)
+mouse_default_cursor_shape = 2
+min_value = -6
+max_value = -0.5
+step = 0.5
+value = -2
+
+[node name="AdvancedScoring" type="CheckBox" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Advanced 5-Pillar Scoring"
+
+[node name="Spacer" type="Control" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GhostGuide" type="CheckBox" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Play the guide track while recording"
+
+[node name="GuideHint" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Headphones recommended. Follow the original voice as you record."
+autowrap_mode = 3
+
+[node name="GuideControls" type="VBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="GuideRow" type="HBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn/GuideControls"]
+layout_mode = 2
+
+[node name="GuideLabel" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn/GuideControls/GuideRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Guide volume"
+size_flags_horizontal = 3
+
+[node name="GuideVal" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn/GuideControls/GuideRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "-14"
+
+[node name="GuideSlider" type="HSlider" parent="CenterContainer/ModalPanel/MainVBox/Pages/Studio/VoiceCard/VoiceColumn/GuideControls"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 22)
+mouse_default_cursor_shape = 2
+min_value = -36
+max_value = -6
+step = 1
+value = -14
+
+[node name="Appearance" type="HBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="AppearanceCard" type="PanelContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AppearanceColumn" type="VBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/AppearanceCard"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="AppearanceTitle" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/AppearanceCard/AppearanceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Theme and layout"
+
+[node name="ThemeSelectorLabel" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/AppearanceCard/AppearanceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Console theme"
+
+[node name="ThemeSelector" type="OptionButton" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/AppearanceCard/AppearanceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 34)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="HudLayoutLabel" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/AppearanceCard/AppearanceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Assist panel position"
+
+[node name="HudLayout" type="OptionButton" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/AppearanceCard/AppearanceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 34)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="VisualStyleLabel" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/AppearanceCard/AppearanceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Pre-Roll Visual Style"
+
+[node name="VisualStyle" type="OptionButton" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/AppearanceCard/AppearanceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 34)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="SlowMoLabel" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/AppearanceCard/AppearanceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Slow-Mo speed"
+
+[node name="SlowMoSelector" type="OptionButton" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/AppearanceCard/AppearanceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 34)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="Spacer" type="Control" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/AppearanceCard/AppearanceColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LayoutHint" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/AppearanceCard/AppearanceColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Keep the assist panel on the left."
+autowrap_mode = 3
+
+[node name="OverlayCard" type="PanelContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OverlayColumn" type="VBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/OverlayCard"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="OverlayTitle" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/OverlayCard/OverlayColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "On-screen controls"
+
+[node name="UseAero" type="CheckBox" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/OverlayCard/OverlayColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Use the Aero pack scroller"
+
+[node name="HoverSfx" type="CheckBox" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/OverlayCard/OverlayColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Pack scroller hover SFX"
+
+[node name="ShowAssistHUD" type="CheckBox" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/OverlayCard/OverlayColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Show CV+ ASSIST"
+
+[node name="ShowCountdownBar" type="CheckBox" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/OverlayCard/OverlayColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Show the countdown ring"
+
+[node name="ShowTimeline" type="CheckBox" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/OverlayCard/OverlayColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Show the pre-roll timeline"
+
+[node name="ShowMicMeter" type="CheckBox" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/OverlayCard/OverlayColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Show the mic meter"
+
+[node name="ShowHotkeyHints" type="CheckBox" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/OverlayCard/OverlayColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Show Dub Mode key hints"
+
+[node name="Spacer" type="Control" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/OverlayCard/OverlayColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AdrHint" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Appearance/OverlayCard/OverlayColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "The Hollywood ADR cue sweeps across the video to mark your start."
+autowrap_mode = 3
+
+[node name="Calibration" type="HBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="MicCard" type="PanelContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MicColumn" type="VBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MicTitle" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Microphone timing"
+
+[node name="InputDeviceLabel" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Microphone input device"
+
+[node name="InputDevice" type="OptionButton" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 12
+
+[node name="RefreshDevices" type="Button" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 26)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 12
+text = "Refresh Devices"
+
+[node name="LiveMicCaption" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Live mic level"
+
+[node name="TestMicRow" type="HBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TestMicMeter" type="Control" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn/TestMicRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+custom_minimum_size = Vector2(120, 18)
+script = ExtResource("2")
+
+[node name="TestMicDb" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn/TestMicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "SILENT"
+horizontal_alignment = 2
+
+[node name="TestMicActions" type="HBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TestMicBtn" type="Button" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn/TestMicActions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 30)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 12
+text = "Test Mic / Warm Up"
+
+[node name="ResetMicBtn" type="Button" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn/TestMicActions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 30)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 12
+text = "Reset Mic"
+
+[node name="CalMicMeter" type="Control" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 18)
+script = ExtResource("2")
+
+[node name="MicHint" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Speak at your normal volume to check the input level before you calibrate."
+autowrap_mode = 3
+
+[node name="DiagnosticsTitle" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Mod Diagnostics"
+
+[node name="Diagnostics" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Checking hooks…"
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LatencyControls" type="VBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="LatencyRow" type="HBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn/LatencyControls"]
+layout_mode = 2
+
+[node name="LatencyLabel" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn/LatencyControls/LatencyRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Mic latency offset"
+size_flags_horizontal = 3
+
+[node name="LatencyVal" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn/LatencyControls/LatencyRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0"
+
+[node name="LatencySlider" type="HSlider" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn/LatencyControls"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 22)
+mouse_default_cursor_shape = 2
+min_value = -250
+max_value = 250
+step = 1
+value = 0
+
+[node name="LatencyHint" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/MicCard/MicColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Adjust this manually or use the four-beat test. It saves the median of three trials."
+autowrap_mode = 3
+
+[node name="CalCard" type="PanelContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CalColumn" type="VBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/CalCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CalTitle" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/CalCard/CalColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Four-beat calibration"
+
+[node name="CalDesc" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/CalCard/CalColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Clap or say “BAH!” on the fourth beat of each trial. The star marks your cue."
+autowrap_mode = 3
+
+[node name="BeatRow" type="HBoxContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/CalCard/CalColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Beat1" type="PanelContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/CalCard/CalColumn/BeatRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+size_flags_horizontal = 3
+
+[node name="Lbl" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/CalCard/CalColumn/BeatRow/Beat1"]
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Beat2" type="PanelContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/CalCard/CalColumn/BeatRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+size_flags_horizontal = 3
+
+[node name="Lbl" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/CalCard/CalColumn/BeatRow/Beat2"]
+layout_mode = 2
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Beat3" type="PanelContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/CalCard/CalColumn/BeatRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+size_flags_horizontal = 3
+
+[node name="Lbl" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/CalCard/CalColumn/BeatRow/Beat3"]
+layout_mode = 2
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Beat4" type="PanelContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/CalCard/CalColumn/BeatRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+size_flags_horizontal = 3
+
+[node name="Lbl" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/CalCard/CalColumn/BeatRow/Beat4"]
+layout_mode = 2
+text = "4 ★"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusBox" type="PanelContainer" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/CalCard/CalColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 70)
+size_flags_vertical = 3
+
+[node name="CalStatus" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/CalCard/CalColumn/StatusBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Ready to calibrate."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CalBtn" type="Button" parent="CenterContainer/ModalPanel/MainVBox/Pages/Calibration/CalCard/CalColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 38)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Run 4-Beat Calibration"
+
+[node name="Footer" type="HBoxContainer" parent="CenterContainer/ModalPanel/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ResetBtn" type="Button" parent="CenterContainer/ModalPanel/MainVBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(140, 34)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Reset Defaults"
+
+[node name="SaveHint" type="Label" parent="CenterContainer/ModalPanel/MainVBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Changes save automatically"
+size_flags_horizontal = 3
+horizontal_alignment = 1
+
+[node name="CloseBtn" type="Button" parent="CenterContainer/ModalPanel/MainVBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(120, 34)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 14
+text = "Done"
